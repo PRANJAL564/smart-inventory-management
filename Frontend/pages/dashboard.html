@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — SmartFlow Inventory</title>
+  <meta name="description" content="Manage your inventory products, stock levels, and categories." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body data-page="dashboard">
+
+  <div class="app-layout">
+
+    <!-- ═══════════════════════════════════════
+         SIDEBAR
+    ════════════════════════════════════════ -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="sidebar-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 8a1 1 0 0 0-.5-.87l-8-4.5a1 1 0 0 0-1 0l-8 4.5A1 1 0 0 0 3 8v8a1 1 0 0 0 .5.87l8 4.5a1 1 0 0 0 1 0l8-4.5A1 1 0 0 0 21 16ZM12 4.68 18.12 8 12 11.32 5.88 8ZM5 9.73l6 3.37v6.17l-6-3.37Zm8 9.54v-6.17l6-3.37v6.17Z"/>
+          </svg>
+        </div>
+        <span>SmartFlow</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <p class="nav-section-label">Main</p>
+        <ul>
+          <li class="nav-item active">
+            <a href="dashboard.html" id="nav-dashboard">
+              <!-- Dashboard icon -->
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 13h6a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1zm0 8h6a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1zm10 0h6a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1zm0-12h6a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1z"/>
+              </svg>
+              Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#products-section" id="nav-products">
+              <!-- Box icon -->
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 8a1 1 0 0 0-.5-.87l-8-4.5a1 1 0 0 0-1 0l-8 4.5A1 1 0 0 0 3 8v8a1 1 0 0 0 .5.87l8 4.5a1 1 0 0 0 1 0l8-4.5A1 1 0 0 0 21 16ZM12 4.68 18.12 8 12 11.32 5.88 8ZM5 9.73l6 3.37v6.17l-6-3.37Zm8 9.54v-6.17l6-3.37v6.17Z"/>
+              </svg>
+              Products
+            </a>
+          </li>
+        </ul>
+
+        <p class="nav-section-label" style="margin-top:1rem">Account</p>
+        <ul>
+          <li class="nav-item">
+            <a href="#" id="nav-logout-sidebar" onclick="(function(){localStorage.removeItem('sf_token');localStorage.removeItem('sf_user');window.location.href='login.html'})();return false;">
+              <!-- Logout icon -->
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 13v-2H7V8l-5 4 5 4v-3z"/><path d="M20 3h-9c-1.103 0-2 .897-2 2v4h2V5h9v14h-9v-4H9v4c0 1.103.897 2 2 2h9c1.103 0 2-.897 2-2V5c0-1.103-.897-2-2-2z"/>
+              </svg>
+              Logout
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar user footer -->
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar" id="sidebar-avatar">U</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="sidebar-user-name">Loading…</div>
+            <div class="sidebar-user-role" id="sidebar-user-role">—</div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ═══════════════════════════════════════
+         MAIN CONTENT
+    ════════════════════════════════════════ -->
+    <div class="main-content">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <!-- Mobile menu toggle -->
+          <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6"  x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <h2>Dashboard</h2>
+          <p class="breadcrumb">SmartFlow / Overview</p>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-user">
+            <div class="topbar-avatar" id="topbar-avatar">U</div>
+            <span id="topbar-user-name">Loading…</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btn-logout">
+            <!-- Logout icon -->
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 13v-2H7V8l-5 4 5 4v-3z"/><path d="M20 3h-9c-1.103 0-2 .897-2 2v4h2V5h9v14h-9v-4H9v4c0 1.103.897 2 2 2h9c1.103 0 2-.897 2-2V5c0-1.103-.897-2-2-2z"/>
+            </svg>
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <!-- Page content -->
+      <main class="page-content">
+
+        <!-- ── Stats Row ── -->
+        <div class="stats-grid">
+          <div class="stat-card blue">
+            <div class="stat-label">Total Products</div>
+            <div class="stat-value" id="stat-total">—</div>
+            <div class="stat-sub">All SKUs in inventory</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-label">In Stock</div>
+            <div class="stat-value" id="stat-instock">—</div>
+            <div class="stat-sub">Qty &gt; 5 units</div>
+          </div>
+          <div class="stat-card amber">
+            <div class="stat-label">Low Stock</div>
+            <div class="stat-value" id="stat-low">—</div>
+            <div class="stat-sub">1 – 5 units remaining</div>
+          </div>
+          <div class="stat-card red">
+            <div class="stat-label">Out of Stock</div>
+            <div class="stat-value" id="stat-out">—</div>
+            <div class="stat-sub">0 units available</div>
+          </div>
+        </div>
+
+        <!-- ── Add Product (Admin only) ── -->
+        <section class="section-card" id="add-product-section">
+          <div class="section-header">
+            <h3 id="form-title">Add New Product</h3>
+          </div>
+          <div class="section-body">
+
+            <div id="product-alert" class="alert" role="alert"></div>
+
+            <form id="add-product-form" novalidate>
+              <input type="hidden" id="p-id" name="p-id" />
+              <div class="form-grid">
+
+                <div class="form-group">
+                  <label for="p-name">Product name <span style="color:var(--danger)">*</span></label>
+                  <input
+                    type="text"
+                    id="p-name"
+                    name="p-name"
+                    placeholder="e.g. Wireless Keyboard"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="p-category">Category <span style="color:var(--danger)">*</span></label>
+                  <input
+                    type="text"
+                    id="p-category"
+                    name="p-category"
+                    placeholder="e.g. Electronics"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="p-price">Price (USD) <span style="color:var(--danger)">*</span></label>
+                  <input
+                    type="number"
+                    id="p-price"
+                    name="p-price"
+                    placeholder="0.00"
+                    min="0"
+                    step="0.01"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="p-quantity">Quantity <span style="color:var(--danger)">*</span></label>
+                  <input
+                    type="number"
+                    id="p-quantity"
+                    name="p-quantity"
+                    placeholder="0"
+                    min="0"
+                    step="1"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="p-reorder">Reorder Level <span class="text-muted text-sm" style="font-weight:400">(optional)</span></label>
+                  <input
+                    type="number"
+                    id="p-reorder"
+                    name="p-reorder"
+                    placeholder="e.g. 10"
+                    min="0"
+                    step="1"
+                  />
+                </div>
+
+              </div><!-- /.form-grid -->
+
+              <div class="form-actions">
+                <button type="submit" id="btn-add-product" class="btn btn-primary">
+                  Add Product
+                </button>
+                <button type="button" id="btn-cancel-edit" class="btn btn-secondary hidden">
+                  Cancel Edit
+                </button>
+                <button type="reset" id="btn-reset-product" class="btn btn-secondary">
+                  Clear
+                </button>
+              </div>
+            </form>
+
+          </div>
+        </section>
+
+        <!-- ── Products Table ── -->
+        <section class="section-card" id="products-section">
+          <div class="section-header">
+            <h3>Product Inventory</h3>
+            <div class="toolbar">
+              <input
+                type="search"
+                id="search-input"
+                class="search-input"
+                placeholder="Search by name, category, SKU…"
+                aria-label="Search products"
+              />
+              <button
+                class="btn btn-secondary btn-sm"
+                onclick="loadProducts()"
+                title="Refresh product list"
+              >
+                <!-- Refresh icon -->
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+                </svg>
+                Refresh
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <!-- Loading indicator -->
+            <div id="table-loading" class="table-loading" style="display:none">
+              Loading products…
+            </div>
+
+            <table id="products-table" aria-label="Products inventory table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Quantity</th>
+                  <th>Reorder Level</th>
+                  <th class="admin-only hidden">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="products-tbody">
+                <!-- Rows rendered by JS -->
+              </tbody>
+            </table>
+
+            <!-- Empty state -->
+            <div id="table-empty" class="table-empty" style="display:none">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.5" style="margin:0 auto 0.75rem">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 3H8a2 2 0 0 0-2 2v2h12V5a2 2 0 0 0-2-2z"/>
+              </svg>
+              No products found. Add your first product above.
+            </div>
+
+          </div><!-- /.table-wrapper -->
+        </section>
+
+      </main><!-- /.page-content -->
+    </div><!-- /.main-content -->
+
+  </div><!-- /.app-layout -->
+
+  <script src="../js/app.js"></script>
+</body>
+</html>
